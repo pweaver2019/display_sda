@@ -1,0 +1,50 @@
+! for for exe$ values look at SYS$SYSTEM:SYS$BASE_IMAGE.MAP
+! You can also look at edit DSA0:[SYS0.SYSCOMMON.SYSLIB]S0_SPACE.IIF
+! ANA/SYS SHOW PARAM * is also informational
+!
+
+display message "In SYS$LOGIN:SDA.INIT" /reverse
+display message
+
+! display message "Showing EXE$GQ_UTC - UTC Time" /bold
+! examine/time EXE$GQ_UTC
+! display message "Showing EXE$GQ_TDF - Time zone Differential Factor" /bold
+! examine/time EXE$GQ_TDF
+! display message
+
+display message "Showing EXE$GL_ABSTIM - Uptime in Seconds" /bold
+examine EXE$GL_ABSTIM
+display message "Showing EXE$GL_ABSTIM_TICS - Uptime in elapsed soft ticks (10 milliseconds)" /bold
+examine EXE$GL_ABSTIM_TICS
+display message "EXE$GQ_TODCBASE - Time the clock was last adjusted:" /bold /date=symbol=EXE$GQ_TODCBASE
+display message "EXE$GQ_SAVED_HWCLOCK - Time of last time adjustment:" /bold /date=symbol=EXE$GQ_SAVED_HWCLOCK
+display message
+
+display message "EXE$GQ_1ST_TIME - Expiration time of most imminent time-dependent request:"/bold/date=symbol=EXE$GQ_1ST_TIME
+display message "Showing EXE$GL_DTSSFLAGS  - Least Significant bit set if DTSS is enabled" /bold
+examine EXE$GL_DTSSFLAGS
+display message
+
+display message "Showing EXE$GQ_CPUTYPE - CPU type" /bold
+examine EXE$GQ_CPUTYPE
+display message
+
+display message "Showing EXE$GL_TIMEADJUST - Time Adjust  - Drifting Time" /bold
+exam  EXE$GL_TIMEADJUST
+display message "Showing exe$gl_ticklength - Tick Length for Drifting Time" /bold
+exam exe$gl_ticklength
+display message
+
+display message "This is what DISPLAY INFORMATION shows;" /bold
+display info
+display message "This is what DISPLAY GMT shows;" /bold
+display gmt
+display message
+display mess "EXE$GQ_TDF="/date=symb=EXE$GQ_TDF /reverse
+display message "Done SYS$LOGIN:SDA.INIT" /reverse
+
+
+! Anything after this line will not work because EXE$GL_TODR will
+! stop the SDA.INIT from continuing
+! examine/time EXE$GL_TODR - only on VAX
+

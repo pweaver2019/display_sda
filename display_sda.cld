@@ -1,0 +1,73 @@
+module display_cmd
+
+define verb	message
+	routine		display_message
+!
+!	P1 is the actual message to diplay
+!
+	parameter	p1, 		value (type=$quoted_string)
+
+	qualifier	date		value (required,type=date_keywords)
+
+!
+!	Note that the code to handle /STRING has not yet been written
+!
+	qualifier	string		value (required,type=string_keywords)
+
+!
+!	Note that the code to handle /NUMERIC has not yet been written
+!
+	qualifier	numeric		value (required,type=numeric_keywords)
+
+!
+!	Add /HEADING to create a new heading for new pages
+!
+	qualifier	heading
+!
+!	/BOLD or /REVERSE can be used to highlight the message
+!
+	qualifier	bold
+	qualifier	reverse
+!
+!	If the user specified /HEADING then we must have a string to use
+!
+	disallow (heading and not p1)
+!
+!	Only bold or reverse, not both
+!
+	disallow (bold and reverse)
+!
+!	Do not allow bold or reverse on a heading
+!
+	disallow (heading and (bold or reverse))
+
+define verb information
+	routine		display_information
+
+define verb gmt
+	routine		display_gmt
+
+define verb page
+	routine		display_page
+
+define verb help
+	routine		display_help
+
+
+define type date_keywords
+	keyword symbol		value (required, type=$quoted_string)
+
+define type string_keywords
+	keyword symbol		value (required, type=$quoted_string)
+	keyword length		value (required, type=$number)
+
+define type numeric_keywords
+	keyword symbol		value (required, type=$quoted_string)
+	keyword length		value (required, type=$number)
+	keyword display		value (required, type=numeric_display)
+
+define type numeric_display
+	keyword decimal
+	keyword	hexadecimal
+	keyword octal
+
